@@ -1,0 +1,20 @@
+Live ROS 2 Jazzy smoke check (Ubuntu 24.04 ROS base, amd64)
+Official runtime image: docker.io/library/ros:jazzy-ros-base
+Resolved amd64 image manifest:
+sha256:05f6c5c063d2ad54082a1871d384fbbd6156b22bde6ee83782c29d112d5558cb
+
+Commands:
+  colcon build --base-paths . --symlink-install
+  python3 -m unittest discover -s test
+  bash tools/run_ros_smoke.sh
+
+Observed:
+  Summary: 1 package finished
+  Ran 13 tests
+  OK
+  PASS: 300 aligned samples; wheel 1.079 m vs fused 0.031 m RMSE; service and TF verified.
+
+This is the short live smoke window, not the full offline 40-second benchmark.
+The sandbox emitted interface-enumeration warnings, but local ROS communication,
+the Trigger service, and the odom -> base_link -> imu_link transform check passed.
+No physical hardware, Windows/WSL installation, or RViz GUI was tested.

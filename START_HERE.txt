@@ -1,0 +1,13 @@
+WAREHOUSE ROBOT LOCALIZATION | ROS 2 JAZZY
+
+1. Extract the ZIP. Open this folder so you can see README.md and package.xml.
+2. Open results/localization_results.png for the finished offline comparison.
+3. Read README.md for the Windows PowerShell benchmark and the WSL / Ubuntu
+   instructions to run the actual ROS 2 nodes. No robot or API account needed.
+4. When ROS 2 is installed in Ubuntu, run the included smoke test. A passing
+   Python benchmark alone does not establish that the ROS 2 graph runs.
+
+Verification at delivery: 13 core tests passed, 12 offline trials were
+recorded, and the live Jazzy launch passed a topic, TF and status-service
+check with 300 matched samples. RViz, WSL installation, and real hardware
+were not tested.

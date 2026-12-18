@@ -1,0 +1,20 @@
+name: ROS 2 Jazzy checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependency packages
+        run: |
+          apt-get update
+          apt-get install -y python3-numpy python3-colcon-common-extensions ros-jazzy-message-filters ros-jazzy-tf2-ros-py
+      - name: Numerical tests
+        run: python3 -m unittest discover -s test -v
+      - name: Build and check live ROS graph
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths . --symlink-install
+          bash tools/run_ros_smoke.sh
